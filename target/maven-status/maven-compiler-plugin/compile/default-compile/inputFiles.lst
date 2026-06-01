@@ -1,0 +1,15 @@
+/home/me/social-analytics-backend/src/main/java/com/socialanalytics/SocialAnalyticsApplication.java
+/home/me/social-analytics-backend/src/main/java/com/socialanalytics/controller/AnalysisController.java
+/home/me/social-analytics-backend/src/main/java/com/socialanalytics/dto/AnalysisResponse.java
+/home/me/social-analytics-backend/src/main/java/com/socialanalytics/model/ActivityEvent.java
+/home/me/social-analytics-backend/src/main/java/com/socialanalytics/model/PlatformType.java
+/home/me/social-analytics-backend/src/main/java/com/socialanalytics/parser/FacebookParser.java
+/home/me/social-analytics-backend/src/main/java/com/socialanalytics/parser/InstagramParser.java
+/home/me/social-analytics-backend/src/main/java/com/socialanalytics/parser/PlatformParser.java
+/home/me/social-analytics-backend/src/main/java/com/socialanalytics/parser/TwitterParser.java
+/home/me/social-analytics-backend/src/main/java/com/socialanalytics/parser/YoutubeParser.java
+/home/me/social-analytics-backend/src/main/java/com/socialanalytics/service/AnalysisService.java
+/home/me/social-analytics-backend/src/main/java/com/socialanalytics/service/DateRangeFilterService.java
+/home/me/social-analytics-backend/src/main/java/com/socialanalytics/service/ParserRegistryService.java
+/home/me/social-analytics-backend/src/main/java/com/socialanalytics/service/PlatformDetectionService.java
+/home/me/social-analytics-backend/src/main/java/com/socialanalytics/service/ZipExtractionService.java

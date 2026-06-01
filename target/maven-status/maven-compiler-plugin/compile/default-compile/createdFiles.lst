@@ -1,0 +1,16 @@
+com/socialanalytics/parser/InstagramParser.class
+com/socialanalytics/SocialAnalyticsApplication.class
+com/socialanalytics/service/ParserRegistryService$1.class
+com/socialanalytics/parser/PlatformParser.class
+com/socialanalytics/parser/TwitterParser.class
+com/socialanalytics/model/ActivityEvent.class
+com/socialanalytics/service/ParserRegistryService.class
+com/socialanalytics/dto/AnalysisResponse.class
+com/socialanalytics/model/PlatformType.class
+com/socialanalytics/parser/YoutubeParser.class
+com/socialanalytics/service/ZipExtractionService.class
+com/socialanalytics/controller/AnalysisController.class
+com/socialanalytics/service/DateRangeFilterService.class
+com/socialanalytics/service/AnalysisService.class
+com/socialanalytics/service/PlatformDetectionService.class
+com/socialanalytics/parser/FacebookParser.class
