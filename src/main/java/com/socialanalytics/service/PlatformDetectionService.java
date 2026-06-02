@@ -17,39 +17,115 @@ public class PlatformDetectionService {
     ) throws IOException {
 
         return Files.walk(extractedDirectory)
+
                 .map(Path::toString)
+
                 .map(String::toLowerCase)
 
                 .filter(path ->
+
                         path.contains("instagram")
+
                                 ||
-                                path.contains("twitter")
+
+                                path.contains("your_instagram_activity")
+
                                 ||
-                                path.contains("facebook")
-                                ||
-                                path.contains("youtube")
-                                ||
+
                                 path.contains("tweets.js")
+
+                                ||
+
+                                path.contains("twitter")
+
+                                ||
+
+                                path.contains("your_facebook_activity")
+
+                                ||
+
+                                path.contains("facebook")
+
+                                ||
+
+                                path.contains("takeout")
+
+                                ||
+
+                                path.contains("youtube")
                 )
 
                 .findFirst()
 
                 .map(path -> {
 
-                    if (path.contains("instagram"))
+                    if (
+
+                            path.contains(
+                                    "your_instagram_activity"
+                            )
+
+                                    ||
+
+                                    path.contains(
+                                            "instagram"
+                                    )
+
+                    ) {
+
                         return PlatformType.INSTAGRAM;
+                    }
 
-                    if (path.contains("tweets.js"))
+                    if (
+
+                            path.contains(
+                                    "tweets.js"
+                            )
+
+                                    ||
+
+                                    path.contains(
+                                            "twitter"
+                                    )
+
+                    ) {
+
                         return PlatformType.TWITTER;
+                    }
 
-                    if (path.contains("twitter"))
-                        return PlatformType.TWITTER;
+                    if (
 
-                    if (path.contains("facebook"))
+                            path.contains(
+                                    "your_facebook_activity"
+                            )
+
+                                    ||
+
+                                    path.contains(
+                                            "facebook"
+                                    )
+
+                    ) {
+
                         return PlatformType.FACEBOOK;
+                    }
 
-                    if (path.contains("youtube"))
+                    if (
+
+                            path.contains(
+                                    "takeout"
+                            )
+
+                                    ||
+
+                                    path.contains(
+                                            "youtube"
+                                    )
+
+                    ) {
+
                         return PlatformType.YOUTUBE;
+                    }
 
                     return PlatformType.UNKNOWN;
 

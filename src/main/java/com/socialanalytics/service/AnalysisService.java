@@ -19,31 +19,23 @@ import java.util.List;
 @Service
 public class AnalysisService {
 
-    private final ZipExtractionService
-            zipExtractionService;
+    private final ZipExtractionService zipExtractionService;
 
-    private final PlatformDetectionService
-            platformDetectionService;
+    private final PlatformDetectionService platformDetectionService;
 
-    private final ParserRegistryService
-            parserRegistryService;
+    private final ParserRegistryService parserRegistryService;
 
-    private final DateRangeFilterService
-            dateRangeFilterService;
+    private final DateRangeFilterService dateRangeFilterService;
 
     public AnalysisService(
 
-            ZipExtractionService
-                    zipExtractionService,
+            ZipExtractionService zipExtractionService,
 
-            PlatformDetectionService
-                    platformDetectionService,
+            PlatformDetectionService platformDetectionService,
 
-            ParserRegistryService
-                    parserRegistryService,
+            ParserRegistryService parserRegistryService,
 
-            DateRangeFilterService
-                    dateRangeFilterService
+            DateRangeFilterService dateRangeFilterService
 
     ) {
 
@@ -66,7 +58,9 @@ public class AnalysisService {
 
             LocalDate startDate,
 
-            LocalDate endDate
+            LocalDate endDate,
+
+            String period
 
     ) throws Exception {
 
@@ -82,9 +76,7 @@ public class AnalysisService {
 
         PlatformParser parser =
                 parserRegistryService
-                        .getParser(
-                                platform
-                        );
+                        .getParser(platform);
 
         List<ActivityEvent> events =
                 parser.parse(
@@ -101,36 +93,36 @@ public class AnalysisService {
 
         long posts =
                 events.stream()
-                        .filter(event ->
-                                event.getActivityType()
+                        .filter(e ->
+                                e.getActivityType()
                                         .equals("POST"))
                         .count();
 
         long comments =
                 events.stream()
-                        .filter(event ->
-                                event.getActivityType()
+                        .filter(e ->
+                                e.getActivityType()
                                         .equals("COMMENT"))
                         .count();
 
         long likes =
                 events.stream()
-                        .filter(event ->
-                                event.getActivityType()
+                        .filter(e ->
+                                e.getActivityType()
                                         .equals("LIKE"))
                         .count();
 
         long replies =
                 events.stream()
-                        .filter(event ->
-                                event.getActivityType()
+                        .filter(e ->
+                                e.getActivityType()
                                         .equals("REPLY"))
                         .count();
 
         long videos =
                 events.stream()
-                        .filter(event ->
-                                event.getActivityType()
+                        .filter(e ->
+                                e.getActivityType()
                                         .equals("VIDEO"))
                         .count();
 
@@ -139,6 +131,22 @@ public class AnalysisService {
 
         response.setPlatform(
                 platform
+        );
+
+        response.setPeriod(
+                period
+        );
+
+        response.setStartDate(
+                startDate.toString()
+        );
+
+        response.setEndDate(
+                endDate.toString()
+        );
+
+        response.setTotalEvents(
+                events.size()
         );
 
         response.addMetric(
@@ -164,11 +172,6 @@ public class AnalysisService {
         response.addMetric(
                 "videos",
                 videos
-        );
-
-        response.addMetric(
-                "total",
-                events.size()
         );
 
         return response;

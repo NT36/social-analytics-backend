@@ -1,7 +1,11 @@
 package com.socialanalytics.controller;
 
 import com.socialanalytics.dto.AnalysisResponse;
+
+import com.socialanalytics.model.PeriodType;
+
 import com.socialanalytics.service.AnalysisService;
+import com.socialanalytics.service.DateRangeService;
 
 import org.springframework.http.ResponseEntity;
 
@@ -18,12 +22,22 @@ public class AnalysisController {
     private final AnalysisService
             analysisService;
 
+    private final DateRangeService
+            dateRangeService;
+
     public AnalysisController(
-            AnalysisService analysisService
+
+            AnalysisService analysisService,
+
+            DateRangeService dateRangeService
+
     ) {
 
         this.analysisService =
                 analysisService;
+
+        this.dateRangeService =
+                dateRangeService;
     }
 
     @PostMapping("/analyze")
@@ -33,13 +47,58 @@ public class AnalysisController {
             @RequestParam("file")
             MultipartFile file,
 
-            @RequestParam
+            @RequestParam(required = false)
             String startDate,
 
-            @RequestParam
-            String endDate
+            @RequestParam(required = false)
+            String endDate,
+
+            @RequestParam(required = false)
+            String period
 
     ) throws Exception {
+
+        LocalDate start;
+        LocalDate end;
+        String actualPeriod;
+
+        if (
+                period != null
+        ) {
+
+            LocalDate[] range =
+                    dateRangeService
+                            .resolveRange(
+
+                                    PeriodType.valueOf(
+                                            period
+                                    )
+                            );
+
+            start =
+                    range[0];
+
+            end =
+                    range[1];
+
+            actualPeriod =
+                    period;
+
+        } else {
+
+            start =
+                    LocalDate.parse(
+                            startDate
+                    );
+
+            end =
+                    LocalDate.parse(
+                            endDate
+                    );
+
+            actualPeriod =
+                    "CUSTOM";
+        }
 
         return ResponseEntity.ok(
 
@@ -47,13 +106,11 @@ public class AnalysisController {
 
                         file,
 
-                        LocalDate.parse(
-                                startDate
-                        ),
+                        start,
 
-                        LocalDate.parse(
-                                endDate
-                        )
+                        end,
+
+                        actualPeriod
                 )
         );
     }
